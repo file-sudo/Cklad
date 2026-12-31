@@ -1,4 +1,4 @@
-const CACHE = 'sklad-v1';
+const CACHE = 'sklad-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
