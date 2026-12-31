@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2E243D">
+  <title>Склад — учёт запасов</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-bg"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">📦</div>
+      <div>
+        <h1>Склад</h1>
+        <div class="brand-sub">Контроль запасов</div>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <!-- Карточка добавления (в стиле верхнего блока референса) -->
+  <section class="panel add-panel">
+    <div class="panel-head">
+      <h2>Добавить позицию</h2>
+      <button class="pill-btn peach" type="button" id="btnNewCat">+ Категория</button>
+    </div>
+    <form id="addForm" class="add-grid">
+      <input type="text" id="fName" placeholder="Название материала" required autocomplete="off">
+      <select id="fCat" required>
+        <option value="">— Категория —</option>
+      </select>
+      <input type="number" id="fQty" placeholder="Кол-во" min="0" value="1" inputmode="numeric" required>
+      <input type="number" id="fMin" placeholder="Мин. остаток" min="0" value="3" inputmode="numeric" required>
+      <button type="submit" class="btn-primary">+ Добавить</button>
+    </form>
+    <p class="hint">Категория выбирается из существующих. Минимальный остаток — порог статуса «Заканчивается».</p>
+  </section>
+
+  <!-- Панель печати и бэкапа -->
+  <section class="top-actions">
+    <button class="btn-checkout" id="btnPrint">
+      <span>🖨 Печать списка закупки</span>
+      <span class="count" id="needCount">0</span>
+    </button>
+    <div class="backup-group">
+      <button class="pill-btn" id="btnExport">💾 Экспорт</button>
+      <button class="pill-btn" id="btnImport">📂 Импорт</button>
+      <input type="file" id="fileImport" accept="application/json" style="display:none">
+    </div>
+  </section>
+
+  <!-- Поиск и фильтры -->
+  <section class="toolbar">
+    <input type="text" id="search" placeholder="🔍 Поиск по названию или категории…" autocomplete="off">
+    <div class="chips">
+      <button class="chip active" data-filter="all">Все</button>
+      <button class="chip" data-filter="ok">В наличии</button>
+      <button class="chip" data-filter="warn">Заканчивается</button>
+      <button class="chip" data-filter="bad">Купить</button>
+    </div>
+  </section>
+
+  <!-- Представление для ПК (таблица) -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Позиция</th>
+          <th style="width:170px">Остаток</th>
+          <th style="width:140px">Статус</th>
+          <th style="width:90px"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Представление для телефона (карточки-чеки) -->
+  <div class="cards" id="cards"></div>
+
+  <div class="empty" id="empty" style="display:none">
+    <div class="big">📭</div>
+    <div id="emptyText">Пока пусто. Добавьте первую позицию выше.</div>
+  </div>
+
+</div>
+
+<!-- Модалка: новая категория -->
+<div class="modal-backdrop" id="modalCat" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalCatTitle">
+    <h2 id="modalCatTitle">Новая категория</h2>
+    <p class="modal-sub">Введите название. Если такая уже есть — выберем её.</p>
+    <input type="text" id="modalCatInput" placeholder="Например: Расходники" autocomplete="off" maxlength="60">
+    <div class="modal-error" id="modalCatError"></div>
+    <div class="modal-actions">
+      <button type="button" class="ghost" id="modalCatCancel">Отмена</button>
+      <button type="button" class="btn-primary" id="modalCatOk">Создать</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка: подтверждение удаления -->
+<div class="modal-backdrop" id="modalConfirm" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2>Удалить позицию?</h2>
+    <p class="modal-sub" id="confirmText"></p>
+    <div class="modal-actions">
+      <button type="button" class="ghost" id="confirmCancel">Отмена</button>
+      <button type="button" class="danger" id="confirmOk">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>with ik
